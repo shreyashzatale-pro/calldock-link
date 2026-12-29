@@ -1,0 +1,109 @@
+CallDock Link 2.1  •  MacBook Air M4 + Realme 5i
+================================================
+
+A small remote for regular Android SIM calls. It sends control messages.
+The voice stays on the Android phone or its headset. Answering or placing
+a call can open that phone's microphone wherever it is. If you're away
+from it, you cannot speak or listen through your Mac with this app.
+
+INSTALL ONCE
+1. Unzip CallDockLink-2.1.zip in Downloads. Quit the older CallDock or
+   CallDock Link with Command-Q first. Install this update over 2.0.
+   A new pairing is needed because the Android TLS key changed.
+2. Plug the unlocked Realme into the Mac with a USB data cable. Enable USB
+   debugging. Authorize only your own Mac. Keep just one phone on USB.
+3. In Terminal run
+
+   bash "$HOME/Downloads/CallDockLink-2.1/install.sh"
+
+4. Approve the APK installation if Android asks. Check that the eight
+   characters on the Realme match Terminal. Tap Link & start, allow
+   phone access and keep this screen open until Terminal says paired.
+   If macOS asks for local network access, allow it for this app.
+5. Wait for Ready for calls. Test ring runs a simulation. To make a
+   real test, have someone call your SIM while the phone is nearby.
+   Connect your headset to the phone if you want privacy.
+
+AFTER PAIRING
+• Unplug USB and wait for IPv6 or LOCAL IPv4 to appear. You can turn off
+  USB debugging if you don't need the wired connection. Do not enable
+  ADB over the internet. The app works without a hosted relay.
+• To use it from another network, test with the Mac on a second internet
+  connection before leaving the phone. Both ends need compatible routing
+  and your phone network must allow incoming connections. A global IPv6
+  address alone does not guarantee this. If the carrier filters incoming
+  connections, use local Wi-Fi or USB. Never turn off a firewall globally.
+• The app remembers phone network addresses received over the paired link.
+  If the address changes while offline, open CallDock Link on the Realme,
+  tap its address list to refresh, and enter its new bare IPv6 address under
+  Phone address on Mac. Do not include brackets or a port.
+• To call out, enable Allow outgoing mobile calls on Android. The Mac's
+  Call button accepts 10-digit Indian mobile numbers starting with 6–9
+  and an optional +91. Review the number and confirm. Regular SIM charges
+  apply. If asked, choose a SIM on the Realme. No USSD or emergency dialing.
+• Use your phone directly for emergencies, multiple calls or call waiting.
+  Calls in progress include dialing and hold. The app does not use the
+  call log and does not show caller ID. Android 10 phone controls depend
+  on the manufacturer. A sent request is not proof the call connected.
+• Close the window to keep listening. Click the phone menu-bar icon to
+  reopen it. ⌘Q quits on Mac. On Android, Stop link stops listening.
+  Unlink Mac revokes access. After a reboot, open the apps and start
+  the link again. Android power saving, loss of mobile data during a
+  voice call, Mac sleep and OS restrictions may interrupt the connection.
+
+TROUBLESHOOTING
+• The normal installer uses existing Google adb. No Android Studio or
+  Xcode is required for the prebuilt apps. If adb is missing, extract
+  Google's Mac platform-tools folder to your home directory.
+  https://developer.android.com/tools/releases/platform-tools
+• The Mac build is ad hoc signed, without Apple notarization. If it
+  doesn't open, review the included source. If Apple's Command Line
+  Tools are already installed you can build locally with
+
+  bash "$HOME/Downloads/CallDockLink-2.1/install.sh" build
+
+  This creates and opens a separate locally compiled copy. Keep only
+  one copy running. It does not disable Gatekeeper or change security policy.
+• For a new USB session with an existing pairing, reconnect the cable,
+  enable USB debugging for your Mac and run
+
+  bash "$HOME/Downloads/CallDockLink-2.1/install.sh" usb
+
+  If the desktop app is already running, click Reconnect.
+• If pairing was interrupted, or you unlinked the phone, run
+
+  bash "$HOME/Downloads/CallDockLink-2.1/install.sh" pair
+
+  If necessary, tap Unlink Mac, then Link & start and match the new code.
+  If the phone app is missing, run the normal installation command first.
+
+STORAGE, POWER AND PRIVACY
+The Android app listens for phone events in a visible foreground service.
+No regular ADB call-state scans, screen capture, call recording, microphone
+permission, advertising, cloud account, root, wake lock or battery exemption.
+The connected Mac sends a heartbeat every 90 seconds. Reconnect attempts
+back off when offline. The ring animation runs only during a ring or preview
+and respects Reduce Motion. Device installation and runtime caches take
+extra space. Actual battery impact has not been measured.
+
+USB exchanges a phone-generated credential and certificate fingerprint.
+The Mac checks the phone's pinned certificate before sending the credential
+over TLS. The phone accepts one authenticated session over TCP 47681.
+No commands are retried automatically. Phone permissions include call
+state, answering, optional dialing, network access and foreground service.
+Keep the pairing files private. They are stored under
+~/Library/Application Support/CallDockLink on your Mac. Don't share them.
+Unlink before removing either app. The Mac app is in ~/Applications.
+
+TEST STATUS
+Version 2.1 fixes a TLS signing-key incompatibility identified in 2.0.
+The Android app and setup script changed. The Mac client is unchanged.
+
+The APK installed over 2.0 on an Android 10 emulator. An independent
+client paired over an ADB forward and verified the certificate over TLS.
+The virtual modem handled answer, decline, hang-up and outgoing dialing.
+No real number was called. Phone permissions were set in the emulator
+for these tests. Actual user prompts, a physical USB cable, macOS launch,
+the mobile carrier, public IPv6 access and battery use remain untested.
+This version carries no voice audio. It does not request Mac microphone
+access. The Mac app is ad hoc signed and not notarized by Apple.
